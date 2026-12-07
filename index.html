@@ -1,34 +1,19 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GoFitness Tangsel — Berani Mulai, Siap Berubah</title>
-  <meta name="description" content="Layanan Personal Trainer GoFitness Tangsel. Berani Mulai, Siap Berubah. Melayani area BSD, Bintaro, Alam Sutera, Pamulang, Ciputat, Pondok Aren & Serpong." />
-  <meta name="theme-color" content="#090b0f" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
+  <title>GoFitness Tangsel — Latihan Terarah & Komunitas Bugar</title>
   <style>
     :root {
-      --bg-main: #090b0f;
-      --bg-card: #11151d;
-      --bg-card-hover: #161b26;
-      --bg-input: #0c0f15;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-accent: rgba(249, 115, 22, 0.45);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --bg: #090b0f;
+      --bg-elev: #11151d;
+      --card: #151a24;
+      --text: #f5f7fa;
+      --text-muted: #9aa4b2;
       --accent: #f97316;
       --accent-hover: #ea580c;
-      --accent-soft: rgba(249, 115, 22, 0.14);
-      --success: #22c55e;
-      --warning: #eab308;
-      --danger: #ef4444;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
+      --border: rgba(255, 255, 255, 0.1);
     }
 
     * {
@@ -37,25 +22,21 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(circle at 80% 0%, rgba(249, 115, 22, 0.14), transparent 42%),
-        radial-gradient(circle at 10% 18%, rgba(56, 189, 248, 0.06), transparent 36%),
-        var(--bg-main);
-      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, rgba(249, 115, 22, 0.14), transparent 42%), var(--bg);
+      color: var(--text);
       line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      padding-bottom: 84px;
+      padding-bottom: 76px;
     }
 
     a {
       color: inherit;
       text-decoration: none;
-    }
-
-    button, input, select {
-      font-family: inherit;
     }
 
     .container {
@@ -69,10 +50,9 @@
     .navbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(9, 11, 15, 0.82);
+      z-index: 40;
+      background: rgba(9, 11, 15, 0.88);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -80,42 +60,33 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 70px;
-      gap: 12px;
+      min-height: 64px;
+      gap: 16px;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.01em;
     }
 
-    .brand-title {
-      font-weight: 800;
-      font-size: 1rem;
-      letter-spacing: -0.02em;
-      display: block;
-      line-height: 1.15;
-    }
-
-    .brand-sub {
-      font-size: 0.72rem;
+    .brand span em {
+      font-style: normal;
       color: var(--accent);
-      font-weight: 600;
-      display: block;
     }
 
     .nav-links {
       display: none;
-      align-items: center;
-      gap: 22px;
-      font-size: 0.9rem;
+      gap: 24px;
+      font-size: 0.92rem;
       color: var(--text-muted);
-      font-weight: 500;
     }
 
     .nav-links a:hover {
-      color: var(--text-main);
+      color: var(--text);
     }
 
     .btn {
@@ -123,44 +94,38 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 18px;
-      border-radius: var(--radius-sm);
-      font-weight: 700;
-      font-size: 0.9rem;
+      padding: 11px 18px;
+      border-radius: 10px;
       border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.92rem;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: 0.2s ease;
     }
 
     .btn-primary {
       background: var(--accent);
-      color: #ffffff;
+      color: #090b0f;
     }
 
     .btn-primary:hover {
       background: var(--accent-hover);
-      transform: translateY(-1px);
+      color: #ffffff;
     }
 
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-main);
+    .btn-outline {
+      background: transparent;
       border-color: var(--border);
+      color: var(--text);
     }
 
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.09);
-      border-color: rgba(255, 255, 255, 0.18);
-    }
-
-    .btn-sm {
-      padding: 9px 14px;
-      font-size: 0.82rem;
+    .btn-outline:hover {
+      border-color: var(--accent);
     }
 
     /* Hero */
     .hero {
-      padding: 46px 0 36px;
+      padding: 48px 0 36px;
     }
 
     .hero-grid {
@@ -171,414 +136,179 @@
     }
 
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
+      display: inline-block;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid var(--border-accent);
+      background: rgba(249, 115, 22, 0.14);
+      border: 1px solid rgba(249, 115, 22, 0.35);
       color: #fdba74;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.1rem, 6vw, 3.4rem);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.03em;
+      font-size: 0.8rem;
+      font-weight: 600;
       margin-bottom: 14px;
     }
 
-    .hero h1 span {
+    h1 {
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    h1 span {
       color: var(--accent);
     }
 
-    .hero p {
+    .lead {
       color: var(--text-muted);
       font-size: 1rem;
-      max-width: 580px;
       margin-bottom: 22px;
+      max-width: 580px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 26px;
     }
 
-    .area-box {
-      background: var(--bg-card);
+    .panel {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
+      border-radius: 16px;
+      padding: 20px;
     }
 
-    .area-label {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .area-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chip {
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #e2e8f0;
-    }
-
-    .hero-card {
-      background: linear-gradient(160deg, rgba(249, 115, 22, 0.12), rgba(17, 21, 29, 0.95) 45%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-    }
-
-    .stat-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .stat-item {
-      background: rgba(9, 11, 15, 0.65);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 14px;
-    }
-
-    .stat-num {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .stat-desc {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    /* Sections */
-    section {
-      padding: 44px 0;
-    }
-
-    .section-head {
-      margin-bottom: 24px;
-    }
-
-    .section-tag {
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 6px;
-    }
-
-    .section-title {
-      font-size: clamp(1.5rem, 4vw, 2.15rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.18;
-    }
-
-    .section-sub {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-top: 6px;
-      max-width: 640px;
-    }
-
-    /* Pricing */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    .price-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .price-card:hover {
-      transform: translateY(-2px);
-      background: var(--bg-card-hover);
-    }
-
-    .price-card.featured {
-      border-color: var(--border-accent);
-      box-shadow: 0 12px 32px rgba(249, 115, 22, 0.12);
-    }
-
-    .pkg-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .pkg-name {
+    .panel h2 {
       font-size: 1.1rem;
-      font-weight: 800;
-    }
-
-    .pkg-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: #fdba74;
-    }
-
-    .pkg-price {
-      font-size: 1.85rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-main);
       margin-bottom: 6px;
     }
 
-    .pkg-desc {
+    .panel p.sub {
       font-size: 0.86rem;
       color: var(--text-muted);
       margin-bottom: 16px;
     }
 
-    .pkg-features {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 20px;
-      font-size: 0.88rem;
-      color: #cbd5e1;
-    }
-
-    .pkg-features li::before {
-      content: "✓ ";
-      color: var(--accent);
-      font-weight: 800;
-      margin-right: 4px;
-    }
-
-    /* Calculator & Booking */
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-
-    .panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-    }
-
     .form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .form-row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
+      margin-bottom: 14px;
     }
 
     label {
       display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #cbd5e1;
-      margin-bottom: 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
     }
 
     input, select {
       width: 100%;
-      padding: 11px 13px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-input);
+      padding: 10px 12px;
+      border-radius: 9px;
       border: 1px solid var(--border);
-      color: var(--text-main);
+      background: var(--bg-elev);
+      color: var(--text);
       font-size: 0.92rem;
-      outline: none;
     }
 
-    input:focus, select:focus {
-      border-color: var(--accent);
+    .result-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(249, 115, 22, 0.1);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+      font-size: 0.9rem;
     }
 
-    .calc-result {
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: var(--radius-md);
-      background: rgba(9, 11, 15, 0.75);
-      border: 1px solid var(--border);
-      display: none;
+    /* Sections */
+    section {
+      padding: 40px 0;
     }
 
-    .calc-result.show {
-      display: block;
+    .section-head {
+      margin-bottom: 22px;
     }
 
-    .result-metrics {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin: 10px 0 12px;
+    .section-head h2 {
+      font-size: 1.55rem;
+      margin-bottom: 6px;
     }
 
-    .metric-box {
-      padding: 12px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-    }
-
-    .metric-val {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--accent);
-    }
-
-    .metric-lbl {
-      font-size: 0.75rem;
+    .section-head p {
       color: var(--text-muted);
+      font-size: 0.94rem;
     }
 
-    /* Testimonials */
-    .testi-grid {
+    .pricing-grid, .two-col, .testi-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 16px;
     }
 
-    .testi-card {
-      background: var(--bg-card);
+    .card {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-radius: 14px;
       padding: 20px;
-    }
-
-    .testi-quote {
-      font-size: 0.92rem;
-      color: #e2e8f0;
-      margin-bottom: 14px;
-    }
-
-    .testi-author {
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .testi-area {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-
-    /* FAQ */
-    .faq-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-    }
-
-    details {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-    }
-
-    summary {
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.95rem;
-      list-style: none;
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
 
-    summary::-webkit-details-marker {
-      display: none;
+    .card.featured {
+      border-color: var(--accent);
     }
 
-    summary::after {
-      content: "+";
+    .price {
+      font-size: 1.5rem;
+      font-weight: 700;
       color: var(--accent);
-      font-size: 1.25rem;
-      font-weight: 800;
-      flex-shrink: 0;
+      margin: 6px 0;
     }
 
-    details[open] summary::after {
-      content: "−";
-    }
-
-    details p {
-      margin-top: 10px;
+    .card ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.9rem;
       color: var(--text-muted);
-      font-size: 0.88rem;
     }
 
-    /* Footer & Sticky WA */
+    .card ul li::before {
+      content: "• ";
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* Footer & Sticky CTA */
     footer {
       border-top: 1px solid var(--border);
-      padding: 28px 0 16px;
-      margin-top: 24px;
+      padding: 28px 0;
       color: var(--text-muted);
-      font-size: 0.84rem;
+      font-size: 0.88rem;
     }
 
     .footer-inner {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .sticky-wa {
+    .sticky-cta {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 60;
+      z-index: 50;
       padding: 10px 16px;
-      background: rgba(9, 11, 15, 0.9);
+      background: rgba(9, 11, 15, 0.92);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
     }
 
-    .sticky-wa-inner {
+    .sticky-cta-inner {
       max-width: 1120px;
       margin: 0 auto;
       display: flex;
@@ -589,12 +319,12 @@
 
     .sticky-text strong {
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
     }
 
     .sticky-text span {
       display: block;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
     }
 
@@ -602,22 +332,28 @@
       .nav-links {
         display: flex;
       }
+
       .hero {
         padding: 64px 0 44px;
       }
+
       .hero-grid {
-        grid-template-columns: 1.25fr 0.85fr;
+        grid-template-columns: 1.25fr 0.95fr;
         gap: 36px;
       }
+
       .pricing-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+
       .two-col {
         grid-template-columns: repeat(2, 1fr);
       }
+
       .testi-grid {
         grid-template-columns: repeat(3, 1fr);
       }
+
       .footer-inner {
         flex-direction: row;
         align-items: center;
@@ -627,27 +363,246 @@
 
     @media (min-width: 1024px) {
       .pricing-grid {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, 1fr);
       }
     }
   </style>
 </head>
 <body>
-
-  <!-- Navbar -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#" class="brand">
-        <!-- SVG Logo: Angled Dumbbell with 3 Plates & Kettlebell -->
-        <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo GoFitness Tangsel">
-          <rect width="48" height="48" rx="12" fill="#161b26" stroke="rgba(249,115,22,0.45)" stroke-width="1.5"/>
-          <g transform="rotate(-24 22 23)">
-            <!-- Bar -->
-            <rect x="8" y="21.5" width="24" height="3" rx="1.5" fill="#f8fafc"/>
-            <!-- Left 3 plates -->
-            <rect x="7" y="15" width="2.6" height="16" rx="1.2" fill="#f97316"/>
-            <rect x="10.4" y="16.5" width="2.4" height="13" rx="1.1" fill="#e2e8f0"/>
-            <rect x="13.5" y="18" width="2.2" height="10" rx="1" fill="#94a3b8"/>
-            <!-- Right 3 plates -->
-            <rect x="25.3" y="18" width="2.2" height="10" rx="1" fill="#94a3b8"/>
-            <rect x="2
+      <a href="#top" class="brand">
+        <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-label="Logo GoFitness Tangsel">
+          <rect width="40" height="40" rx="10" fill="#161b24" stroke="rgba(249,115,22,0.45)" />
+          <path d="M10 20H30" stroke="#f5f7fa" stroke-width="2.5" stroke-linecap="round" />
+          <rect x="8" y="13" width="4" height="14" rx="1.5" fill="#f97316" />
+          <rect x="28" y="13" width="4" height="14" rx="1.5" fill="#f97316" />
+        </svg>
+        <span>GoFitness <em>Tangsel</em></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#paket">Paket</a>
+        <a href="#keunggulan">Keunggulan</a>
+        <a href="#testimoni">Testimoni</a>
+        <a href="#kontak">Lokasi</a>
+      </nav>
+
+      <a href="#paket" class="btn btn-primary">Mulai Latihan</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Tangerang Selatan • Latihan Terstruktur</span>
+          <h1>Bangun Stamina &amp; Bentuk Tubuh Lebih Konsisten di <span>GoFitness Tangsel</span></h1>
+          <p class="lead">
+            Program latihan beban, kebugaran fungsional, dan pendampingan praktis untuk pemula hingga member aktif di area Tangsel.
+          </p>
+          <div class="hero-actions">
+            <a href="#paket" class="btn btn-primary">Lihat Pilihan Paket</a>
+            <a href="#kalkulator" class="btn btn-outline">Hitung Kebutuhan Kalori</a>
+          </div>
+        </div>
+
+        <div id="kalkulator" class="panel">
+          <h2>Kalkulator Kalori Harian (TDEE)</h2>
+          <p class="sub">Estimasi kebutuhan kalori harian sesuai aktivitasmu.</p>
+          <form id="calorie-form">
+            <div class="form-grid">
+              <div>
+                <label for="gender">Jenis Kelamin</label>
+                <select id="gender">
+                  <option value="male">Pria</option>
+                  <option value="female">Wanita</option>
+                </select>
+              </div>
+              <div>
+                <label for="age">Usia (tahun)</label>
+                <input id="age" type="number" min="14" max="80" value="27" required />
+              </div>
+              <div>
+                <label for="weight">Berat Badan (kg)</label>
+                <input id="weight" type="number" min="35" max="200" value="68" required />
+              </div>
+              <div>
+                <label for="height">Tinggi Badan (cm)</label>
+                <input id="height" type="number" min="130" max="220" value="170" required />
+              </div>
+            </div>
+            <div style="margin-bottom: 12px;">
+              <label for="activity">Tingkat Aktivitas</label>
+              <select id="activity">
+                <option value="1.2">Jarang olahraga (1–2x/minggu ringan)</option>
+                <option value="1.375" selected>Aktif ringan (latihan 2–3x/minggu)</option>
+                <option value="1.55">Aktif sedang (latihan 4–5x/minggu)</option>
+                <option value="1.725">Sangat aktif (latihan intens 6x/minggu)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Hitung Sekarang</button>
+          </form>
+          <div id="calorie-result" class="result-box" aria-live="polite">
+            Estimasi maintenis: <strong>~2.240 kkal/hari</strong> • Defisit halus (turun BB): <strong>~1.840 kkal/hari</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="paket">
+      <div class="container">
+        <div class="section-head">
+          <h2>Pilihan Paket Latihan</h2>
+          <p>Pilih skema yang paling cocok dengan target dan ritme latihanmu.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="card">
+            <div>
+              <h3>Daily Pass</h3>
+              <div class="price">Rp 45.000<span style="font-size:0.85rem;color:var(--text-muted);font-weight:400;"> / sesi</span></div>
+              <ul>
+                <li>Akses latihan harian sesuai jam operasional</li>
+                <li>Cocok untuk coba suasana atau latihan insidental</li>
+                <li>Area beban bebas &amp; kardio dasar</li>
+              </ul>
+            </div>
+            <a href="https://wa.me/6281234567890?text=Halo%20GoFitness%20Tangsel%2C%20saya%20mau%20daftar%20Daily%20Pass" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Booking Harian</a>
+          </article>
+
+          <article class="card featured">
+            <div>
+              <h3>Monthly Member</h3>
+              <div class="price">Rp 249.000<span style="font-size:0.85rem;color:var(--text-muted);font-weight:400;"> / bulan</span></div>
+              <ul>
+                <li>Akses latihan rutin bulanan tanpa ribet</li>
+                <li>Panduan dasar teknik gerakan &amp; postur</li>
+                <li>Evaluasi target bulanan bersama tim</li>
+              </ul>
+            </div>
+            <a href="https://wa.me/6281234567890?text=Halo%20GoFitness%20Tangsel%2C%20saya%20tertarik%20paket%20Monthly%20Member" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Daftar Bulanan</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>Coaching &amp; Program</h3>
+              <div class="price">Rp 599.000<span style="font-size:0.85rem;color:var(--text-muted);font-weight:400;"> / bulan</span></div>
+              <ul>
+                <li>Rencana latihan terarah sesuai tujuan (fat loss / muscle)</li>
+                <li>Penyesuaian progres mingguan</li>
+                <li>Konsultasi pola makan praktis harian</li>
+              </ul>
+            </div>
+            <a href="https://wa.me/6281234567890?text=Halo%20GoFitness%20Tangsel%2C%20saya%20mau%20tanya%20paket%20Coaching" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Konsultasi Program</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="keunggulan">
+      <div class="container">
+        <div class="section-head">
+          <h2>Kenapa Latihan di GoFitness Tangsel?</h2>
+          <p>Fokus pada konsistensi, teknik aman, dan lingkungan yang suportif.</p>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <h3>Ramah untuk Pemula</h3>
+            <p style="color:var(--text-muted);font-size:0.92rem;">
+              Tidak perlu bingung mulai dari mana. Alur latihan disusun bertahap agar tubuh beradaptasi dengan aman dan nyaman.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Target Jelas &amp; Terukur</h3>
+            <p style="color:var(--text-muted);font-size:0.92rem;">
+              Setiap sesi punya tujuan yang jelas—mulai dari peningkatan stamina, kekuatan otot, hingga menjaga berat badan ideal.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimoni">
+      <div class="container">
+        <div class="section-head">
+          <h2>Cerita Member</h2>
+          <p>Pengalaman latihan rutin di sekitar Tangerang Selatan.</p>
+        </div>
+        <div class="testi-grid">
+          <div class="card">
+            <p style="font-size:0.92rem;">“Awalnya sering bolong latihan, tapi setelah ikut program bulanan jadi lebih teratur dan napas lebih enteng.”</p>
+            <strong style="font-size:0.85rem;color:var(--accent);">Raka — Pamulang</strong>
+          </div>
+          <div class="card">
+            <p style="font-size:0.92rem;">“Kalkulator kalorinya ngebantu banget buat atur porsi makan harian tanpa harus diet ekstrem.”</p>
+            <strong style="font-size:0.85rem;color:var(--accent);">Dina — Ciputat</strong>
+          </div>
+          <div class="card">
+            <p style="font-size:0.92rem;">“Suasananya enak buat fokus latihan pulang kerja, nggak bikin canggung buat yang baru mulai.”</p>
+            <strong style="font-size:0.85rem;color:var(--accent);">Bagas — Serpong</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak">
+      <div class="container">
+        <div class="panel">
+          <h2>Lokasi &amp; Jam Operasional</h2>
+          <p class="sub" style="margin-bottom:8px;">Area Tangerang Selatan • Buka setiap hari (06.00 – 21.30 WIB)</p>
+          <p style="font-size:0.92rem;color:var(--text-muted);">
+            Silakan sesuaikan alamat lengkap dan nomor WhatsApp di dalam kode sesuai info resmi GoFitness Tangsel.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 GoFitness Tangsel. All rights reserved.</span>
+      <span>Built for consistency &amp; strength.</span>
+    </div>
+  </footer>
+
+  <div class="sticky-cta">
+    <div class="sticky-cta-inner">
+      <div class="sticky-text">
+        <strong>GoFitness Tangsel</strong>
+        <span>Siap mulai sesi latihanmu minggu ini?</span>
+      </div>
+      <a href="#paket" class="btn btn-primary" style="padding:8px 14px;font-size:0.84rem;">Pilih Paket</a>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("calorie-form");
+    const resultBox = document.getElementById("calorie-result");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const gender = document.getElementById("gender").value;
+      const age = Number(document.getElementById("age").value);
+      const weight = Number(document.getElementById("weight").value);
+      const height = Number(document.getElementById("height").value);
+      const activity = Number(document.getElementById("activity").value);
+
+      if (!age || !weight || !height) return;
+
+      const bmr = gender === "male"
+        ? 10 * weight + 6.25 * height - 5 * age + 5
+        : 10 * weight + 6.25 * height - 5 * age - 161;
+
+      const tdee = Math.round(bmr * activity);
+      const cut = Math.max(1200, tdee - 400);
+      const bulk = tdee + 300;
+
+      resultBox.innerHTML =
+        `Estimasi maintenis: <strong>~${tdee.toLocaleString("id-ID")} kkal/hari</strong> • ` +
+        `Turun BB (defisit): <strong>~${cut.toLocaleString("id-ID")} kkal/hari</strong> • ` +
+        `Naik massa: <strong>~${bulk.toLocaleString("id-ID")} kkal/hari</strong>.`;
+    });
+  </script>
+</body>
+</html>
